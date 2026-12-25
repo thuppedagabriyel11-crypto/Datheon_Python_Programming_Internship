@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Statistics{% endblock %}
+{% block content %}
+<section class="page-hero">
+    <p class="eyebrow">YOUR PERFORMANCE</p>
+    <h1>Game <span>Statistics</span></h1>
+    <p class="subtitle">Track your progress as you play WordPlay.</p>
+</section>
+<section class="stats-grid">
+    <article class="stat-card"><span class="stat-icon">🎮</span><p>GAMES PLAYED</p><strong>{{ games }}</strong></article>
+    <article class="stat-card"><span class="stat-icon">🏆</span><p>GAMES WON</p><strong>{{ wins }}</strong></article>
+    <article class="stat-card"><span class="stat-icon">✕</span><p>GAMES LOST</p><strong>{{ losses }}</strong></article>
+    <article class="stat-card"><span class="stat-icon">📈</span><p>WIN RATE</p><strong>{{ rate }}%</strong></article>
+</section>
+<div class="page-action"><a class="new-game-button link-button" href="{{ url_for('home') }}">Play Another Game →</a></div>
+<p class="stats-note">Statistics are stored in your current browser session.</p>
+{% endblock %}

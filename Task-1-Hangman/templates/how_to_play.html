@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}How to Play{% endblock %}
+{% block content %}
+<section class="page-hero">
+    <p class="eyebrow">LEARN THE RULES</p>
+    <h1>How to <span>Play</span></h1>
+    <p class="subtitle">A simple game of letters, logic and smart guesses.</p>
+</section>
+<section class="info-grid">
+    <article class="info-card"><span class="info-number">01</span><h2>Start a game</h2><p>A secret word is selected automatically. Every hidden letter is shown as an empty space.</p></article>
+    <article class="info-card"><span class="info-number">02</span><h2>Choose letters</h2><p>Click the on-screen keyboard or type a letter using your physical keyboard.</p></article>
+    <article class="info-card"><span class="info-number">03</span><h2>Watch your chances</h2><p>Every incorrect guess adds one part to the hangman. You have six incorrect guesses.</p></article>
+    <article class="info-card"><span class="info-number">04</span><h2>Win the challenge</h2><p>Reveal every letter before your chances run out to win the game.</p></article>
+</section>
+<div class="page-action"><a class="new-game-button link-button" href="{{ url_for('home') }}">Start Playing →</a></div>
+{% endblock %}

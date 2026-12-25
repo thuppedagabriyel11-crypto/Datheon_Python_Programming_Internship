@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}About{% endblock %}
+{% block content %}
+<section class="page-hero">
+    <p class="eyebrow">GET TO KNOW WORDPLAY</p>
+    <h1>About <span>Us</span></h1>
+    <p class="subtitle">A modern take on a timeless word guessing game.</p>
+</section>
+<section class="about-card">
+    <div class="about-symbol">W</div>
+    <h2>Welcome to WordPlay</h2>
+    <p>WordPlay is an interactive Hangman game designed to make word guessing fun, simple and engaging. Challenge yourself, discover hidden words and improve your guessing strategy.</p>
+    <h3>Built with</h3>
+    <div class="tech-tags"><span>Python</span><span>Flask</span><span>HTML5</span><span>CSS3</span><span>JavaScript</span></div>
+</section>
+<div class="page-action"><a class="new-game-button link-button" href="{{ url_for('home') }}">Explore the Game →</a></div>
+{% endblock %}

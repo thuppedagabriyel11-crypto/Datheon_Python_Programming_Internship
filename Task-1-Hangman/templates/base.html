@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101426">
+    <title>{% block title %}WordPlay{% endblock %} | Hangman</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="background-glow glow-one"></div>
+    <div class="background-glow glow-two"></div>
+
+    <main class="app-shell">
+        <header class="topbar">
+            <a class="brand" href="{{ url_for('home') }}">
+                <span class="brand-icon">H</span>
+                <span>WORD<span class="brand-accent">PLAY</span></span>
+            </a>
+
+            <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+
+            <nav class="main-nav" id="main-nav">
+                <a href="{{ url_for('home') }}" class="{{ 'active' if current_page == 'home' else '' }}">Home</a>
+                <a href="{{ url_for('how_to_play') }}" class="{{ 'active' if current_page == 'how_to_play' else '' }}">How to Play</a>
+                <a href="{{ url_for('stats') }}" class="{{ 'active' if current_page == 'stats' else '' }}">Statistics</a>
+                <a href="{{ url_for('about') }}" class="{{ 'active' if current_page == 'about' else '' }}">About</a>
+            </nav>
+
+            <span class="status-pill"><span class="live-dot"></span> WORD CHALLENGE</span>
+        </header>
+
+        {% block content %}{% endblock %}
+
+        <footer>
+            <span>WORDPLAY · HANGMAN</span>
+            <span>Built for curious minds.</span>
+        </footer>
+    </main>
+
+    <script>
+        const menuToggle = document.getElementById("menu-toggle");
+        const mainNav = document.getElementById("main-nav");
+        menuToggle.addEventListener("click", () => {
+            const opened = mainNav.classList.toggle("nav-open");
+            menuToggle.setAttribute("aria-expanded", String(opened));
+        });
+    </script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

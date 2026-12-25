@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Play{% endblock %}
+{% block content %}
+<section class="intro">
+    <p class="eyebrow">THE CLASSIC WORD GAME</p>
+    <h1>Think. Guess. <span>Win.</span></h1>
+    <p class="subtitle">Find the hidden word before your chances run out.</p>
+</section>
+
+<section class="game-card">
+    <div class="game-main">
+        <div class="section-heading">
+            <div><p class="eyebrow">YOUR CHALLENGE</p><h2>Guess the word</h2></div>
+            <div class="attempt-counter"><span id="remaining">6</span><small>CHANCES LEFT</small></div>
+        </div>
+        <div class="drawing-panel">
+            <svg id="hangman" viewBox="0 0 240 210" role="img" aria-label="Hangman drawing">
+                <g class="gallows"><path d="M35 190 H155 M65 190 V20 H145 V43"/></g>
+                <circle class="hang-part" data-part="1" cx="145" cy="62" r="19"/>
+                <path class="hang-part" data-part="2" d="M145 81 V132"/>
+                <path class="hang-part" data-part="3" d="M145 94 L116 116"/>
+                <path class="hang-part" data-part="4" d="M145 94 L174 116"/>
+                <path class="hang-part" data-part="5" d="M145 132 L120 164"/>
+                <path class="hang-part" data-part="6" d="M145 132 L170 164"/>
+            </svg>
+            <div class="drawing-caption">EVERY GUESS COUNTS</div>
+        </div>
+        <div class="word-area">
+            <p class="eyebrow">HIDDEN WORD</p>
+            <div id="word" class="word-display" aria-live="polite"></div>
+            <p id="word-hint" class="word-hint">Choose a letter to reveal the word.</p>
+        </div>
+        <div class="message-box" id="message" role="status" aria-live="polite">Make your first guess!</div>
+        <div class="keyboard-heading"><span>CHOOSE A LETTER</span><span id="guess-count">0 / 26 USED</span></div>
+        <div class="keyboard" id="keyboard"></div>
+        <div class="action-row">
+            <button class="new-game-button" id="new-game">↻ New Game</button>
+            <button class="clear-button" id="clear-focus">Clear focus</button>
+        </div>
+    </div>
+
+    <aside class="side-panel">
+        <div class="side-icon">✦</div>
+        <p class="eyebrow">HOW TO PLAY</p>
+        <h3>Six chances.<br>One hidden word.</h3>
+        <p class="side-description">Guess one letter at a time. Each incorrect guess adds a part to the hangman.</p>
+        <div class="rule-list">
+            <div class="rule-item"><span class="rule-number">01</span><span>Select any letter.</span></div>
+            <div class="rule-item"><span class="rule-number">02</span><span>Correct letters reveal their positions.</span></div>
+            <div class="rule-item"><span class="rule-number">03</span><span>Find the full word to win.</span></div>
+        </div>
+        <div class="progress-area">
+            <div class="progress-label"><span>YOUR PROGRESS</span><span id="progress-text">0%</span></div>
+            <div class="progress-track"><div id="progress-bar"></div></div>
+        </div>
+        <div class="tip">💡 <span>Tip: Start with common vowels like A, E, I, O, U.</span></div>
+    </aside>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>window.initialGame = {{ game | tojson }};</script>
+<script src="{{ url_for('static', filename='js/game.js') }}"></script>
+{% endblock %}
